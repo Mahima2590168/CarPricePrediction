@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Car Price Prediction</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            <i class="fas fa-car-side"></i>
+            AI Car Price Prediction
+        </h1>
+
+        <p class="subtitle">
+            Predict your car's resale value using Machine Learning
+        </p>
+
+        <!-- Animated Sports Car -->
+        <div class="car-animation">
+            <img src="{{ url_for('static', filename='images/car.png') }}" alt="Sports Car">
+        </div>
+
+        <!-- Prediction Form -->
+        <form action="/predict" method="POST">
+
+            <input
+                type="number"
+                name="present_price"
+                placeholder="Present Price (Lakhs)"
+                step="0.01"
+                required>
+
+            <input
+                type="number"
+                name="kms_driven"
+                placeholder="Kilometers Driven"
+                required>
+
+            <input
+                type="number"
+                name="car_age"
+                placeholder="Car Age"
+                required>
+
+            <select name="fuel" required>
+                <option value="">Fuel Type</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="CNG">CNG</option>
+            </select>
+
+            <select name="seller" required>
+                <option value="">Seller Type</option>
+                <option value="Dealer">Dealer</option>
+                <option value="Individual">Individual</option>
+            </select>
+
+            <select name="transmission" required>
+                <option value="">Transmission</option>
+                <option value="Manual">Manual</option>
+                <option value="Automatic">Automatic</option>
+            </select>
+
+            <select name="owner" required>
+                <option value="">Previous Owners</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+            </select>
+
+            <button type="submit">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                Predict Price
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result">
+
+            <h2>
+                <i class="fas fa-indian-rupee-sign"></i>
+                Estimated Selling Price
+            </h2>
+
+            <h1>
+                ₹ {{ prediction }} Lakhs
+            </h1>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#4facfe,#00f2fe,#43e97b,#38f9d7);
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+    overflow-x:hidden;
+}
+
+@keyframes gradient{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+.container{
+
+width:900px;
+max-width:95%;
+padding:40px;
+border-radius:25px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(20px);
+
+box-shadow:0 10px 40px rgba(0,0,0,.25);
+
+color:white;
+
+text-align:center;
+
+}
+
+h1{
+
+font-size:42px;
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+font-size:18px;
+margin-bottom:30px;
+color:#f5f5f5;
+
+}
+
+/* Sports Car */
+
+.car-animation{
+
+display:flex;
+justify-content:center;
+margin-bottom:25px;
+
+}
+
+.car-animation img{
+
+width:420px;
+
+animation:drive 5s ease-in-out infinite;
+
+filter:drop-shadow(0 15px 20px rgba(0,0,0,.4));
+
+}
+
+@keyframes drive{
+
+0%{
+
+transform:translateX(-120px);
+
+}
+
+50%{
+
+transform:translateX(120px);
+
+}
+
+100%{
+
+transform:translateX(-120px);
+
+}
+
+}
+
+/* Form */
+
+form{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+margin-top:20px;
+
+}
+
+input,
+select{
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:16px;
+
+outline:none;
+
+background:rgba(255,255,255,.85);
+
+}
+
+button{
+
+grid-column:span 2;
+
+padding:16px;
+
+border:none;
+
+border-radius:15px;
+
+font-size:20px;
+
+font-weight:bold;
+
+background:linear-gradient(90deg,#00e676,#00c853);
+
+color:white;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 10px 20px rgba(0,0,0,.3);
+
+}
+
+/* Result */
+
+.result{
+
+margin-top:30px;
+
+padding:25px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.2);
+
+animation:fadeIn .8s;
+
+}
+
+.result h2{
+
+margin-bottom:15px;
+
+}
+
+.result h1{
+
+font-size:42px;
+
+color:#fff176;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* Floating Circles */
+
+body::before{
+
+content:"";
+
+position:absolute;
+
+width:280px;
+
+height:280px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.15);
+
+top:-100px;
+
+left:-100px;
+
+animation:float1 8s infinite alternate;
+
+}
+
+body::after{
+
+content:"";
+
+position:absolute;
+
+width:220px;
+
+height:220px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.1);
+
+bottom:-80px;
+
+right:-80px;
+
+animation:float2 8s infinite alternate;
+
+}
+
+@keyframes float1{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(60px);
+
+}
+
+}
+
+@keyframes float2{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(-60px);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.container{
+
+padding:25px;
+
+}
+
+h1{
+
+font-size:30px;
+
+}
+
+form{
+
+grid-template-columns:1fr;
+
+}
+
+button{
+
+grid-column:span 1;
+
+}
+
+.car-animation img{
+
+width:280px;
+
+}
+
+}
